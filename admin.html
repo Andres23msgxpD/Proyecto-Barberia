@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Admin — KRAO Barbería</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <!-- 1. Pantalla de acceso PIN -->
+    <section class="pin-screen" id="pinScreen" aria-label="Acceso administrador">
+      <div class="pin-card">
+        <div class="pin-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h1 class="pin-title">KRAO <span>ADMIN</span></h1>
+        <p class="pin-subtitle">Ingresa tu PIN de 4 dígitos</p>
+
+        <div class="pin-dots" id="pinDots" aria-live="polite">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+
+        <div class="pin-keypad" id="pinKeypad">
+          <button type="button" class="pin-key" data-key="1">1</button>
+          <button type="button" class="pin-key" data-key="2">2</button>
+          <button type="button" class="pin-key" data-key="3">3</button>
+          <button type="button" class="pin-key" data-key="4">4</button>
+          <button type="button" class="pin-key" data-key="5">5</button>
+          <button type="button" class="pin-key" data-key="6">6</button>
+          <button type="button" class="pin-key" data-key="7">7</button>
+          <button type="button" class="pin-key" data-key="8">8</button>
+          <button type="button" class="pin-key" data-key="9">9</button>
+          <button type="button" class="pin-key pin-key-muted" data-key="clear">Limpiar</button>
+          <button type="button" class="pin-key" data-key="0">0</button>
+          <button type="button" class="pin-key pin-key-muted" data-key="back" aria-label="Borrar dígito">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+              <line x1="18" y1="9" x2="12" y2="15"></line>
+              <line x1="12" y1="9" x2="18" y2="15"></line>
+            </svg>
+          </button>
+        </div>
+
+        <p class="pin-demo-hint">PIN demo: <strong>1234</strong></p>
+        <a href="index.html" class="pin-back-link">Volver a la página pública</a>
+      </div>
+    </section>
+
+    <!-- Panel Autenticado -->
+    <div id="adminApp" class="admin-layout is-hidden">
+      <!-- Navegación: barra inferior en móvil/tablet, sidebar izquierda en escritorio -->
+      <nav class="bottom-nav" aria-label="Navegación principal">
+        <div class="sidebar-brand">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="3"></circle>
+              <circle cx="6" cy="18" r="3"></circle>
+              <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+              <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+              <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+            </svg>
+          </span>
+          <span class="brand-text">KRAO <span>ADMIN</span></span>
+        </div>
+
+        <button type="button" class="nav-item is-active" data-view="hoy">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>Hoy</span>
+        </button>
+        <button type="button" class="nav-item" data-view="citas">
+          <span class="nav-badge is-hidden" id="pendingNavBadge">0</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Citas</span>
+        </button>
+        <button type="button" class="nav-item" data-view="servicios">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6" cy="6" r="3"></circle>
+            <circle cx="6" cy="18" r="3"></circle>
+            <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+            <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+            <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+          </svg>
+          <span>Servicios</span>
+        </button>
+        <button type="button" class="nav-item" data-view="barberos">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Barberos</span>
+        </button>
+
+        <div class="sidebar-footer">
+          <a href="index.html" class="btn btn-secondary btn-sm btn-block">Ver sitio público</a>
+          <button type="button" class="btn btn-secondary btn-sm btn-block" id="lockBtnDesktop">Bloquear panel</button>
+        </div>
+      </nav>
+
+      <div class="admin-content-col">
+        <!-- Header móvil/tablet -->
+        <header class="admin-header">
+          <div>
+            <span class="brand-text">KRAO <span>ADMIN</span></span>
+            <span class="admin-date-sub" id="adminDateLabel">Hoy</span>
+          </div>
+          <div class="admin-header-right">
+            <a href="index.html" class="topbar-link">Ver sitio</a>
+            <button type="button" class="icon-btn" id="lockBtn" title="Bloquear panel" aria-label="Bloquear panel">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Barra superior escritorio -->
+        <div class="desktop-topbar">
+          <span class="desktop-topbar-date" id="desktopDateLabel">Hoy</span>
+          <button type="button" class="btn btn-primary btn-sm" data-open-walkin="1">+ Nueva cita</button>
+        </div>
+
+        <main class="admin-main">
+          <!-- 2. Vista Hoy (Dashboard) -->
+          <section class="view-panel is-active" id="view-hoy">
+            <div class="view-head">
+              <h2 class="view-title">Resumen de hoy</h2>
+              <button type="button" class="btn btn-primary btn-sm" data-open-walkin="1">+ Nueva cita</button>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-value" id="kpiTotalToday">0</div>
+                <div class="kpi-label">Citas hoy</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-value" id="kpiPending">0</div>
+                <div class="kpi-label">Pendientes</div>
+              </div>
+              <div class="kpi-card is-accent">
+                <div class="kpi-value" id="kpiRevenue">$0</div>
+                <div class="kpi-label">Ingresos hoy</div>
+              </div>
+            </div>
+
+            <h3 class="subsection-title">Agenda de hoy</h3>
+            <div class="cards-stack" id="todayApptsList"></div>
+          </section>
+
+          <!-- 3. Pestaña Citas -->
+          <section class="view-panel" id="view-citas">
+            <div class="view-head">
+              <h2 class="view-title">Citas</h2>
+              <button type="button" class="btn btn-primary btn-sm" data-open-walkin="1">+ Nueva cita</button>
+            </div>
+
+            <div class="filter-bar" id="statusFilterBar">
+              <button type="button" class="filter-chip is-active" data-filter="todas">Todas</button>
+              <button type="button" class="filter-chip" data-filter="pendiente">Pendientes</button>
+              <button type="button" class="filter-chip" data-filter="confirmada">Confirmadas</button>
+              <button type="button" class="filter-chip" data-filter="completada">Completadas</button>
+            </div>
+
+            <div class="cards-stack" id="allApptsList"></div>
+          </section>
+
+          <!-- 4. Pestaña Servicios -->
+          <section class="view-panel" id="view-servicios">
+            <div class="view-head">
+              <h2 class="view-title">Servicios</h2>
+              <button type="button" class="btn btn-primary btn-sm" id="addServiceBtn">+ Nuevo</button>
+            </div>
+            <div class="cards-stack" id="adminServicesList"></div>
+          </section>
+
+          <!-- 5. Pestaña Barberos -->
+          <section class="view-panel" id="view-barberos">
+            <div class="view-head">
+              <h2 class="view-title">Barberos</h2>
+              <button type="button" class="btn btn-primary btn-sm" id="addBarberBtn">+ Nuevo</button>
+            </div>
+            <div class="cards-stack" id="adminBarbersList"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal genérico reutilizable para Admin (Walk-in / Servicio / Barbero / Confirmación) -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle" aria-hidden="true">
+    <div class="drawer">
+      <div class="drawer-handle" aria-hidden="true"></div>
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="adminModalTitle">Modal</h2>
+        <button type="button" class="icon-btn" id="closeAdminModalBtn" aria-label="Cerrar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="adminModalBody"></div>
+      <div class="drawer-footer" id="adminModalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
