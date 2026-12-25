@@ -1,15 +1,97 @@
 /* ==========================================================================
-   KRAO Barbería — Panel Admin Editorial Hueso & Responsive (css/admin.css)
-   Extiende variables de css/styles.css (#F5F2EB · #FFFFFF · #6C2D39 · #8F8683)
+   KRAO Barbería — Panel Admin Editorial (Claro Hueso / Oscuro Editorial)
+   Controlado por [data-theme="dark"] en <html>
    ========================================================================== */
+
+:root {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primary: #6C2D39;
+  --color-primary-hover: #823846;
+  --color-primary-dark: #161314;
+  --color-primary-soft: rgba(108, 45, 57, 0.24);
+  --color-primary-tint: rgba(130, 56, 70, 0.28);
+  --color-secondary: #6E6562;
+  --color-bg: #161314;
+  --color-surface: #1F1A1C;
+  --color-surface-subtle: #282224;
+  --color-border: rgba(245, 242, 235, 0.1);
+  --color-text-main: #F5F2EB;
+  --color-text-muted: #A8A09C;
+
+  --color-success-bg: rgba(56, 184, 124, 0.14);
+  --color-success-text: #7BE0AE;
+  --color-success-border: rgba(123, 224, 174, 0.28);
+
+  --color-danger-bg: rgba(224, 93, 93, 0.14);
+  --color-danger-text: #F29B9B;
+  --color-danger-border: rgba(242, 155, 155, 0.28);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.48);
+  --shadow-cta: 0 8px 20px -6px rgba(108, 45, 57, 0.55);
+}
 
 .admin-shell {
   width: 100%;
   min-height: 100vh;
   background-color: var(--color-bg);
+  color: var(--color-text-main);
   display: flex;
   flex-direction: column;
   overflow-x: clip;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Logo blend modes (sin fondos ni sombras en contenedores padre) */
+.admin-shell .brand-logo,
+.admin-shell .brand-logo-login {
+  mix-blend-mode: multiply;
+  filter: none;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+
+html[data-theme="dark"] .admin-shell .brand-logo,
+html[data-theme="dark"] .admin-shell .brand-logo-login {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
+/* Theme toggle button */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.theme-toggle-floating {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 35;
+}
+
+.icon-sun {
+  display: none;
+}
+
+.icon-moon {
+  display: block;
+}
+
+html[data-theme="dark"] .icon-sun {
+  display: block;
+}
+
+html[data-theme="dark"] .icon-moon {
+  display: none;
 }
 
 /* ---- Admin Password Login Screen ---- */
@@ -119,8 +201,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 16px;
-  background-color: rgba(245, 242, 235, 0.96);
-  backdrop-filter: blur(12px);
+  background-color: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
   position: sticky;
   top: 0;
@@ -465,6 +546,66 @@
   border: 1px solid var(--color-danger-border);
 }
 
+html[data-theme="dark"] .status-pendiente {
+  background-color: rgba(217, 169, 78, 0.16);
+  color: #F0C97D;
+  border-color: rgba(240, 201, 125, 0.3);
+}
+
+html[data-theme="dark"] .status-confirmada {
+  background-color: rgba(96, 165, 250, 0.16);
+  color: #93C5FD;
+  border-color: rgba(147, 197, 253, 0.3);
+}
+
+html[data-theme="dark"] .action-btn-confirm {
+  color: #93C5FD;
+  border-color: rgba(147, 197, 253, 0.3);
+  background-color: rgba(96, 165, 250, 0.14);
+}
+
+html[data-theme="dark"] .action-btn-wa {
+  color: #E3A7B3;
+  border-color: rgba(227, 167, 179, 0.32);
+  background-color: rgba(108, 45, 57, 0.28);
+}
+
+html[data-theme="dark"] .btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-text-main);
+  border-color: var(--color-border);
+}
+
+html[data-theme="dark"] .btn-secondary:hover:not(:disabled) {
+  border-color: var(--color-primary-hover);
+  background-color: var(--color-surface-subtle);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .bottom-nav {
+  background-color: var(--color-surface);
+}
+
+html[data-theme="dark"] .kpi-card.is-accent {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  border-top-color: #9E4A5A;
+}
+
+html[data-theme="dark"] .auth-back-link {
+  color: #E3A7B3;
+}
+
+html[data-theme="dark"] .brand-text span,
+html[data-theme="dark"] .auth-title span {
+  color: #D79AA6;
+}
+
+html[data-theme="dark"] .manage-price,
+html[data-theme="dark"] .appt-price-tag {
+  color: #E3A7B3;
+}
+
 .appt-details {
   display: flex;
   flex-direction: column;
@@ -659,8 +800,7 @@
   bottom: 0;
   left: 0;
   right: 0;
-  background-color: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(14px);
+  background-color: var(--color-surface);
   border-top: 1px solid var(--color-border);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -753,6 +893,11 @@
 
   .nav-item.is-active {
     background-color: var(--color-primary);
+    color: #FFFFFF;
+  }
+
+  .nav-item.is-active:hover {
+    background-color: var(--color-primary-hover);
     color: #FFFFFF;
   }
 

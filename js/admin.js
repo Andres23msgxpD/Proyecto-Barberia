@@ -5,11 +5,50 @@
   'use strict';
 
   const Store = window.KraoStore;
+  const THEME_KEY = 'krao_admin_theme';
 
   const state = {
     currentView: 'hoy',
     statusFilter: 'todas'
   };
+
+  /* ---- Tema claro / oscuro persistente ---- */
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    if (isDark) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    const meta = document.getElementById('metaThemeColor');
+    if (meta) meta.setAttribute('content', isDark ? '#161314' : '#F5F2EB');
+    document.querySelectorAll('[data-theme-label]').forEach(function (el) {
+      el.textContent = isDark ? 'Modo claro' : 'Modo oscuro';
+    });
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    });
+  }
+
+  function toggleTheme() {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    applyTheme(next);
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-theme-toggle]')) {
+      toggleTheme();
+    }
+  });
+
+  (function initTheme() {
+    let saved = 'light';
+    try {
+      saved = localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
+    } catch (e) {}
+    applyTheme(saved);
+  })();
 
   /* ---- Referencias DOM ---- */
   const authLoading = document.getElementById('authLoading');
