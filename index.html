@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#F5F2EB">
-  <title>KRAO Barbería — Reserva tu turno</title>
+  <meta name="theme-color" content="#1B1718">
+  <title>KRAO Barbería — Editorial & Reserva Online</title>
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,19 +13,21 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- 1. Header Sticky Translúcido -->
-    <header class="topbar">
+    <!-- Header transparente sobre hero -> oscuro sólido con blur al hacer scroll -->
+    <header class="topbar topbar-hero" id="siteHeader">
       <div class="container topbar-inner">
         <a href="index.html" class="brand-mark" aria-label="KRAO Barbería">
-          <img src="assets/logo.png" alt="KRAO Barbería" class="brand-logo" width="44" height="44">
-          <span class="brand-text">KRAO <span>BARBERÍA</span></span>
+          <span class="logo-badge logo-badge-sm">
+            <img src="assets/logo.png" alt="KRAO Barbería" width="32" height="32">
+          </span>
+          <span class="brand-text brand-text-light">KRAO <span>BARBERÍA</span></span>
         </a>
 
         <nav class="topbar-nav" aria-label="Secciones">
+          <a href="#experiencia">Experiencia</a>
           <a href="#servicios">Servicios</a>
-          <a href="#barberos">Barberos</a>
           <a href="#resenas">Reseñas</a>
-          <a href="#contacto">Contacto</a>
+          <a href="#barberos">Equipo</a>
         </nav>
 
         <div class="topbar-actions">
@@ -35,113 +37,197 @@
     </header>
 
     <main>
-      <!-- 2. Hero Editorial -->
-      <section class="hero">
-        <div class="container hero-inner">
-          <div class="hero-badge">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span id="todayHoursLabel">Hoy: 9:00 AM – 8:00 PM</span>
+      <!-- 1. HERO FULL-SCREEN CON FOTO EDITORIAL -->
+      <section class="hero-editorial">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+
+        <div class="container hero-content">
+          <div class="hero-logo-wrap">
+            <span class="logo-badge logo-badge-lg">
+              <img src="assets/logo.png" alt="Emblema KRAO Barbería" width="60" height="60">
+            </span>
           </div>
-          <h1 class="hero-title">
-            KRAO <span class="accent">BARBERÍA</span>
-          </h1>
-          <p class="hero-tagline">Cortes de precisión, barba ritual y cero esperas. Agenda tu turno en segundos.</p>
-          <div class="hero-cta-wrap">
-            <button type="button" class="btn btn-primary btn-hero" id="openBookingBtn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <span class="hero-kicker">Caracas · Barbería de Autor</span>
+          <h1 class="hero-title-ed">KRAO BARBERÍA</h1>
+          <p class="hero-subtitle-ed">
+            Cortes de precisión, ritual de barba clásica y un espacio sobrio pensado para quienes valoran el detalle sin esperas.
+          </p>
+          <div class="hero-cta-group">
+            <button type="button" class="btn btn-primary btn-hero-ed" id="openBookingBtn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="1"></rect>
                 <line x1="16" y1="2" x2="16" y2="6"></line>
                 <line x1="8" y1="2" x2="8" y2="6"></line>
                 <line x1="3" y1="10" x2="21" y2="10"></line>
               </svg>
               Reservar turno
             </button>
+            <a href="#servicios" class="btn btn-ghost-light btn-hero-sec">Ver servicios</a>
           </div>
+        </div>
 
-          <div class="trust-strip" aria-label="Indicadores de confianza">
-            <div class="trust-item">
-              <span class="trust-value">4.9 ★</span>
-              <span class="trust-label">Valoración</span>
+        <!-- Franja inferior translúcida de 3 columnas -->
+        <div class="hero-bar">
+          <div class="container hero-bar-grid">
+            <div class="hero-bar-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <div>
+                <span class="hero-bar-label">Horario de hoy</span>
+                <strong class="hero-bar-value" id="todayHoursLabel">9:00 AM – 8:00 PM</strong>
+              </div>
             </div>
-            <div class="trust-item">
-              <span class="trust-value">+500</span>
-              <span class="trust-label">Cortes al mes</span>
+
+            <div class="hero-bar-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <div>
+                <span class="hero-bar-label">Ubicación</span>
+                <strong class="hero-bar-value">Chacao · Caracas</strong>
+              </div>
             </div>
-            <div class="trust-item">
-              <span class="trust-value">30 seg</span>
-              <span class="trust-label">Para reservar</span>
+
+            <div class="hero-bar-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <div>
+                <span class="hero-bar-label">Reserva rápida</span>
+                <strong class="hero-bar-value">Sin esperas · Online</strong>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 3. Servicios -->
-      <section class="section" id="servicios">
-        <div class="container">
-          <div class="section-header reveal">
-            <div>
-              <span class="section-kicker">Menú</span>
-              <h2 class="section-title">Servicios</h2>
+      <!-- 2. SECCIÓN 1: EXPERIENCIA / POR QUÉ KRAO (Asimétrica oscura + foto central) -->
+      <section class="exp-section" id="experiencia">
+        <div class="exp-grid">
+          <div class="exp-panel exp-panel-dark reveal">
+            <div class="framed-title-wrap">
+              <h2 class="framed-title framed-title-light">EXPERIENCIA</h2>
             </div>
-            <span class="section-hint">Toca para reservar</span>
+            <p class="exp-lead">Más que un corte, un ritual de precisión.</p>
+            <p class="exp-copy">
+              Combinamos técnicas clásicas de tijera y navaja con degradados modernos. Cada turno cuenta con tiempo dedicado, toalla caliente y asesoría según tu fisonomía.
+            </p>
+            <div class="exp-rule"></div>
+            <span class="exp-meta-note">Lun – Sáb · Atención con cita previa y walk-in</span>
           </div>
+
+          <div class="exp-photo-col" aria-hidden="true">
+            <img
+              src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?auto=format&fit=crop&w=900&q=80"
+              alt="Barbero realizando corte de precisión"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="exp-panel exp-panel-plum reveal">
+            <span class="exp-kicker">Estándar KRAO</span>
+            <h3 class="exp-subhead">Tu estilo, a la hora exacta que elijas.</h3>
+            <div class="exp-stats">
+              <div class="exp-stat">
+                <strong>4.9 ★</strong>
+                <span>Valoración clientes</span>
+              </div>
+              <div class="exp-stat">
+                <strong>+500</strong>
+                <span>Cortes al mes</span>
+              </div>
+              <div class="exp-stat">
+                <strong>30 seg</strong>
+                <span>Para agendar</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-ghost-light exp-cta" data-open-booking="1">
+              Agendar ahora
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SECCIÓN 2: SERVICIOS (Fondo hueso #F5F2EB) -->
+      <section class="section-ed section-bone" id="servicios">
+        <div class="container">
+          <div class="section-head-centered reveal">
+            <div class="framed-title-wrap">
+              <h2 class="framed-title framed-title-dark">SERVICIOS</h2>
+            </div>
+            <div class="section-divider-dark"></div>
+            <p class="section-sub-ed">Selecciona un servicio para ver horarios disponibles y reservar al instante.</p>
+          </div>
+
           <div class="services-list reveal" id="servicesList"></div>
           <p class="duration-note">Los tiempos son estimados y pueden variar según el servicio.</p>
         </div>
       </section>
 
-      <!-- 3. Barberos -->
-      <section class="section section-subtle" id="barberos">
-        <div class="container">
-          <div class="section-header reveal">
-            <div>
-              <span class="section-kicker">Equipo</span>
-              <h2 class="section-title">Nuestros Barberos</h2>
+      <!-- 4. SECCIÓN 3: RESEÑAS / TESTIMONIOS (Oscuro #1B1718 con foto oscurecida) -->
+      <section class="reviews-editorial" id="resenas">
+        <div class="reviews-bg" aria-hidden="true"></div>
+        <div class="reviews-overlay" aria-hidden="true"></div>
+
+        <div class="container reviews-inner">
+          <div class="section-head-centered reveal">
+            <div class="framed-title-wrap">
+              <h2 class="framed-title framed-title-light">LO QUE DICEN</h2>
             </div>
+            <div class="section-divider-light"></div>
           </div>
-          <div class="barbers-grid reveal" id="barbersGrid"></div>
+
+          <div class="reviews-track reveal" aria-label="Reseñas de clientes">
+            <article class="review-card-ed">
+              <div class="review-stars-ed" aria-label="5 de 5 estrellas">★★★★★</div>
+              <p class="review-quote">“El mejor fade que me he hecho en Caracas. Puntuales, ambiente impecable y cero espera al reservar online.”</p>
+              <div class="review-author-ed">Andrés Morales · Cliente habitual</div>
+            </article>
+            <article class="review-card-ed">
+              <div class="review-stars-ed" aria-label="5 de 5 estrellas">★★★★★</div>
+              <p class="review-quote">“El Corte + Barba VIP vale cada centavo. La toalla caliente y el perfilado a navaja son otro nivel.”</p>
+              <div class="review-author-ed">Javier Castillo · Chacao</div>
+            </article>
+            <article class="review-card-ed">
+              <div class="review-stars-ed" aria-label="5 de 5 estrellas">★★★★★</div>
+              <p class="review-quote">“Atención de primera y un espacio súper agradable. Reservar por la web me tomó literalmente menos de un minuto.”</p>
+              <div class="review-author-ed">Daniel Herrera · Cliente frecuente</div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <!-- 4. Reseñas -->
-      <section class="section" id="resenas">
+      <!-- 5. SECCIÓN 4: BARBEROS / NUESTRO EQUIPO (Oscuro #241E20) -->
+      <section class="section-ed section-team" id="barberos">
         <div class="container">
-          <div class="section-header reveal">
-            <div>
-              <span class="section-kicker">Experiencia</span>
-              <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+          <div class="section-head-centered reveal">
+            <div class="framed-title-wrap">
+              <h2 class="framed-title framed-title-light">NUESTRO EQUIPO</h2>
             </div>
+            <div class="section-divider-light"></div>
+            <p class="section-sub-ed section-sub-light">Maestros barberos enfocados en el detalle y la técnica.</p>
           </div>
-          <div class="reviews-track reveal" aria-label="Reseñas de clientes">
-            <article class="review-card">
-              <div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-              <p class="review-text">“El mejor fade que me he hecho en la ciudad. Puntuales, ambiente impecable y cero espera al reservar online.”</p>
-              <div class="review-author">Andrés Morales · Cliente habitual</div>
-            </article>
-            <article class="review-card">
-              <div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-              <p class="review-text">“El servicio Corte + Barba VIP vale cada centavo. La toalla caliente y el perfilado a navaja son otro nivel.”</p>
-              <div class="review-author">Javier Castillo · Caracas</div>
-            </article>
-            <article class="review-card">
-              <div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-              <p class="review-text">“Atención de primera y un espacio súper agradable. Reservar por la página me tomó literalmente menos de un minuto.”</p>
-              <div class="review-author">Daniel Herrera · Cliente frecuente</div>
-            </article>
-          </div>
+
+          <div class="barbers-grid reveal" id="barbersGrid"></div>
         </div>
       </section>
     </main>
 
-    <!-- 5. Footer de alto contraste (#2B1016) -->
-    <footer class="footer" id="contacto">
-      <div class="container">
+    <!-- 6. FOOTER (#141112 con textura oscura de barbería en muy baja opacidad) -->
+    <footer class="footer-ed" id="contacto">
+      <div class="footer-bg" aria-hidden="true"></div>
+      <div class="container footer-inner">
         <div class="footer-grid">
           <div class="footer-brand-wrap">
             <div class="footer-brand-line">
-              <div class="footer-logo-badge">
+              <span class="logo-badge logo-badge-md">
                 <img src="assets/logo.png" alt="KRAO Barbería" width="40" height="40">
-              </div>
+              </span>
               <div class="footer-brand">KRAO <span>BARBERÍA</span></div>
             </div>
             <div class="footer-meta">
@@ -149,8 +235,9 @@
               <p id="footerHours">Lun – Sáb · 9:00 AM – 8:00 PM</p>
             </div>
           </div>
+
           <div class="footer-links">
-            <a href="#" class="footer-link" id="footerWhatsapp" target="_blank" rel="noopener noreferrer">WhatsApp directo</a>
+            <a href="#" class="btn btn-primary btn-sm footer-wa-btn" id="footerWhatsapp" target="_blank" rel="noopener noreferrer">WhatsApp directo</a>
             <a href="admin.html" class="footer-link-subtle">Acceso admin</a>
           </div>
         </div>
@@ -160,13 +247,13 @@
 
     <!-- Botón flotante WhatsApp -->
     <a href="#" class="fab-whatsapp" id="fabWhatsapp" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 0 1 2.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/>
       </svg>
     </a>
   </div>
 
-  <!-- 6. Modal / Drawer de Reserva -->
+  <!-- Modal / Drawer de Reserva (Lógica intacta) -->
   <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
     <div class="drawer">
       <div class="drawer-handle" aria-hidden="true"></div>

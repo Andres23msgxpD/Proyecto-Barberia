@@ -65,7 +65,7 @@
     const cfg = Store.getConfig();
     const openLabel = Store.formatTime12h(String(cfg.openHour).padStart(2, '0') + ':00');
     const closeLabel = Store.formatTime12h(String(cfg.closeHour).padStart(2, '0') + ':00');
-    todayHoursLabel.textContent = 'Hoy: ' + openLabel + ' – ' + closeLabel;
+    todayHoursLabel.textContent = openLabel + ' – ' + closeLabel;
     if (footerHours) footerHours.textContent = 'Lun – Sáb · ' + openLabel + ' – ' + closeLabel;
     footerAddress.textContent = 'Av. Francisco de Miranda, Chacao · Caracas';
     const waHref = Store.buildWhatsAppUrl(cfg.whatsapp, 'Hola ' + cfg.shopName + '! Quiero hacer una consulta.');
@@ -121,12 +121,22 @@
       'brb-lucas': '8 años dominando tijera clásica y acabado limpio.',
       'brb-diego': '5 años en ritual de barba y navaja tradicional.'
     };
+    const photoByBarber = {
+      'brb-mateo': 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80',
+      'brb-lucas': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=80',
+      'brb-diego': 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80'
+    };
 
     barbersGrid.innerHTML = barbers.map(function (b) {
       const expText = b.experience || expByBarber[b.id] || 'Atención personalizada y precisión en cada detalle.';
+      const initials = escapeHtml(b.initials || Store.computeInitials(b.name));
+      const photoUrl = b.photo || photoByBarber[b.id] || '';
+      const mediaHtml = photoUrl
+        ? '<img src="' + escapeHtml(photoUrl) + '" alt="' + escapeHtml(b.name) + '" class="barber-photo" loading="lazy">'
+        : '<div class="barber-fallback" aria-hidden="true">' + initials + '</div>';
       return (
-        '<article class="barber-card">' +
-          '<div class="barber-avatar" aria-hidden="true">' + escapeHtml(b.initials || Store.computeInitials(b.name)) + '</div>' +
+        '<article class="barber-card-ed">' +
+          '<div class="barber-frame" data-initials="' + initials + '">' + mediaHtml + '</div>' +
           '<div class="barber-body">' +
             '<h3 class="barber-name">' + escapeHtml(b.name) + '</h3>' +
             '<span class="barber-specialty-chip">' + escapeHtml(b.specialty) + '</span>' +
@@ -135,6 +145,15 @@
         '</article>'
       );
     }).join('');
+
+    barbersGrid.querySelectorAll('.barber-photo').forEach(function (img) {
+      img.addEventListener('error', function () {
+        const frame = img.parentNode;
+        if (!frame) return;
+        const initials = frame.getAttribute('data-initials') || 'KB';
+        frame.innerHTML = '<div class="barber-fallback" aria-hidden="true">' + escapeHtml(initials) + '</div>';
+      });
+    });
   }
 
   /* ---- Control del modal de reserva ---- */
@@ -440,6 +459,23 @@
     });
   }
 
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-open-booking]')) {
+      openBooking(null);
+    }
+  });
+
+  /* ---- Header transparente -> sólido al hacer scroll ---- */
+  function initHeaderScroll() {
+    const header = document.getElementById('siteHeader');
+    if (!header) return;
+    function sync() {
+      header.classList.toggle('is-scrolled', window.scrollY > 40);
+    }
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+  }
+
   closeBookingBtn.addEventListener('click', closeBooking);
 
   bookingModal.addEventListener('click', function (e) {
@@ -547,5 +583,6 @@
   renderShopInfo();
   renderServices();
   renderBarbers();
+  initHeaderScroll();
   initScrollReveal();
 })();
