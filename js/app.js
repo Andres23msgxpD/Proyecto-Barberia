@@ -25,6 +25,7 @@
   const closeBookingBtn = document.getElementById('closeBookingBtn');
   const bookingModal = document.getElementById('bookingModal');
   const bookingStepper = document.getElementById('bookingStepper');
+  const stepperFill = document.getElementById('stepperFill');
   const stepLabel = document.getElementById('stepLabel');
   const drawerTitle = document.getElementById('drawerTitle');
   const drawerBody = document.getElementById('drawerBody');
@@ -32,6 +33,7 @@
   const toastContainer = document.getElementById('toastContainer');
   const todayHoursLabel = document.getElementById('todayHoursLabel');
   const footerAddress = document.getElementById('footerAddress');
+  const footerHours = document.getElementById('footerHours');
   const footerWhatsapp = document.getElementById('footerWhatsapp');
   const fabWhatsapp = document.getElementById('fabWhatsapp');
 
@@ -64,7 +66,8 @@
     const openLabel = Store.formatTime12h(String(cfg.openHour).padStart(2, '0') + ':00');
     const closeLabel = Store.formatTime12h(String(cfg.closeHour).padStart(2, '0') + ':00');
     todayHoursLabel.textContent = 'Hoy: ' + openLabel + ' – ' + closeLabel;
-    footerAddress.textContent = cfg.address;
+    if (footerHours) footerHours.textContent = 'Lun – Sáb · ' + openLabel + ' – ' + closeLabel;
+    footerAddress.textContent = 'Av. Francisco de Miranda, Chacao · Caracas';
     const waHref = Store.buildWhatsAppUrl(cfg.whatsapp, 'Hola ' + cfg.shopName + '! Quiero hacer una consulta.');
     footerWhatsapp.href = waHref;
     fabWhatsapp.href = waHref;
@@ -79,9 +82,11 @@
     }
 
     servicesList.innerHTML = services.map(function (srv) {
+      const isFeatured = srv.id === 'srv-vip' || /vip/i.test(srv.name || '');
       return (
-        '<button type="button" class="service-card" data-service-id="' + escapeHtml(srv.id) + '">' +
+        '<button type="button" class="service-card' + (isFeatured ? ' is-featured' : '') + '" data-service-id="' + escapeHtml(srv.id) + '">' +
           '<div class="service-info">' +
+            (isFeatured ? '<span class="service-badge">Más pedido</span>' : '') +
             '<div class="service-head">' +
               '<div class="service-name">' + escapeHtml(srv.name) + '</div>' +
               '<span class="service-price">' + Store.formatCurrency(srv.price) + '</span>' +
@@ -111,13 +116,21 @@
       return;
     }
 
+    const expByBarber = {
+      'brb-mateo': '6 años de experiencia en degradados urbanos.',
+      'brb-lucas': '8 años dominando tijera clásica y acabado limpio.',
+      'brb-diego': '5 años en ritual de barba y navaja tradicional.'
+    };
+
     barbersGrid.innerHTML = barbers.map(function (b) {
+      const expText = b.experience || expByBarber[b.id] || 'Atención personalizada y precisión en cada detalle.';
       return (
         '<article class="barber-card">' +
           '<div class="barber-avatar" aria-hidden="true">' + escapeHtml(b.initials || Store.computeInitials(b.name)) + '</div>' +
-          '<div>' +
+          '<div class="barber-body">' +
             '<h3 class="barber-name">' + escapeHtml(b.name) + '</h3>' +
-            '<p class="barber-specialty">' + escapeHtml(b.specialty) + '</p>' +
+            '<span class="barber-specialty-chip">' + escapeHtml(b.specialty) + '</span>' +
+            '<p class="barber-exp">' + escapeHtml(expText) + '</p>' +
           '</div>' +
         '</article>'
       );
@@ -158,7 +171,7 @@
       drawerTitle.textContent = 'Reserva confirmada';
       return;
     }
-    bookingStepper.style.display = 'grid';
+    bookingStepper.style.display = 'block';
     stepLabel.style.display = 'block';
     drawerTitle.textContent = 'Reservar turno';
 
@@ -170,12 +183,10 @@
     };
     stepLabel.textContent = labels[state.step] || '';
 
-    const bars = bookingStepper.querySelectorAll('.step-bar');
-    bars.forEach(function (bar) {
-      const idx = Number(bar.getAttribute('data-step-bar'));
-      bar.classList.toggle('is-active', idx === state.step);
-      bar.classList.toggle('is-done', idx < state.step);
-    });
+    if (stepperFill) {
+      const pct = Math.min(100, Math.max(25, state.step * 25));
+      stepperFill.style.width = pct + '%';
+    }
   }
 
   function renderBookingStep() {
@@ -512,8 +523,29 @@
     renderBarbers();
   });
 
+  /* ---- Scroll Reveal ligero (respeta prefers-reduced-motion) ---- */
+  function initScrollReveal() {
+    const items = document.querySelectorAll('.reveal');
+    if (!items.length) return;
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { observer.observe(el); });
+  }
+
   /* ---- Init ---- */
   renderShopInfo();
   renderServices();
   renderBarbers();
+  initScrollReveal();
 })();

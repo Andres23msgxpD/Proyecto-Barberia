@@ -13,7 +13,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Bar -->
+    <!-- 1. Header Sticky Translúcido -->
     <header class="topbar">
       <div class="container topbar-inner">
         <a href="index.html" class="brand-mark" aria-label="KRAO Barbería">
@@ -24,6 +24,7 @@
         <nav class="topbar-nav" aria-label="Secciones">
           <a href="#servicios">Servicios</a>
           <a href="#barberos">Barberos</a>
+          <a href="#resenas">Reseñas</a>
           <a href="#contacto">Contacto</a>
         </nav>
 
@@ -34,7 +35,7 @@
     </header>
 
     <main>
-      <!-- 1. Hero -->
+      <!-- 2. Hero Editorial -->
       <section class="hero">
         <div class="container hero-inner">
           <div class="hero-badge">
@@ -56,20 +57,35 @@
               Reservar turno
             </button>
           </div>
+
+          <div class="trust-strip" aria-label="Indicadores de confianza">
+            <div class="trust-item">
+              <span class="trust-value">4.9 ★</span>
+              <span class="trust-label">Valoración</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-value">+500</span>
+              <span class="trust-label">Cortes al mes</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-value">30 seg</span>
+              <span class="trust-label">Para reservar</span>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- 2. Servicios -->
+      <!-- 3. Servicios -->
       <section class="section" id="servicios">
         <div class="container">
-          <div class="section-header">
+          <div class="section-header reveal">
             <div>
               <span class="section-kicker">Menú</span>
               <h2 class="section-title">Servicios</h2>
             </div>
             <span class="section-hint">Toca para reservar</span>
           </div>
-          <div class="services-list" id="servicesList"></div>
+          <div class="services-list reveal" id="servicesList"></div>
           <p class="duration-note">Los tiempos son estimados y pueden variar según el servicio.</p>
         </div>
       </section>
@@ -77,27 +93,61 @@
       <!-- 3. Barberos -->
       <section class="section section-subtle" id="barberos">
         <div class="container">
-          <div class="section-header">
+          <div class="section-header reveal">
             <div>
               <span class="section-kicker">Equipo</span>
               <h2 class="section-title">Nuestros Barberos</h2>
             </div>
           </div>
-          <div class="barbers-grid" id="barbersGrid"></div>
+          <div class="barbers-grid reveal" id="barbersGrid"></div>
+        </div>
+      </section>
+
+      <!-- 4. Reseñas -->
+      <section class="section" id="resenas">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="section-kicker">Experiencia</span>
+              <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+            </div>
+          </div>
+          <div class="reviews-track reveal" aria-label="Reseñas de clientes">
+            <article class="review-card">
+              <div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+              <p class="review-text">“El mejor fade que me he hecho en la ciudad. Puntuales, ambiente impecable y cero espera al reservar online.”</p>
+              <div class="review-author">Andrés Morales · Cliente habitual</div>
+            </article>
+            <article class="review-card">
+              <div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+              <p class="review-text">“El servicio Corte + Barba VIP vale cada centavo. La toalla caliente y el perfilado a navaja son otro nivel.”</p>
+              <div class="review-author">Javier Castillo · Caracas</div>
+            </article>
+            <article class="review-card">
+              <div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+              <p class="review-text">“Atención de primera y un espacio súper agradable. Reservar por la página me tomó literalmente menos de un minuto.”</p>
+              <div class="review-author">Daniel Herrera · Cliente frecuente</div>
+            </article>
+          </div>
         </div>
       </section>
     </main>
 
-    <!-- 5. Pie de página -->
+    <!-- 5. Footer de alto contraste (#2B1016) -->
     <footer class="footer" id="contacto">
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand-wrap">
             <div class="footer-brand-line">
-              <img src="assets/logo.png" alt="KRAO Barbería" class="brand-logo brand-logo-footer" width="48" height="48">
+              <div class="footer-logo-badge">
+                <img src="assets/logo.png" alt="KRAO Barbería" width="40" height="40">
+              </div>
               <div class="footer-brand">KRAO <span>BARBERÍA</span></div>
             </div>
-            <p class="footer-address" id="footerAddress">Av. Central 428, Local 3 · Centro</p>
+            <div class="footer-meta">
+              <p id="footerAddress">Av. Francisco de Miranda, Chacao · Caracas</p>
+              <p id="footerHours">Lun – Sáb · 9:00 AM – 8:00 PM</p>
+            </div>
           </div>
           <div class="footer-links">
             <a href="#" class="footer-link" id="footerWhatsapp" target="_blank" rel="noopener noreferrer">WhatsApp directo</a>
@@ -116,7 +166,7 @@
     </a>
   </div>
 
-  <!-- 4. Modal / Drawer de Reserva -->
+  <!-- 6. Modal / Drawer de Reserva -->
   <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
     <div class="drawer">
       <div class="drawer-handle" aria-hidden="true"></div>
@@ -131,10 +181,9 @@
       </div>
 
       <div class="stepper" id="bookingStepper" aria-hidden="true">
-        <div class="step-bar is-active" data-step-bar="1"></div>
-        <div class="step-bar" data-step-bar="2"></div>
-        <div class="step-bar" data-step-bar="3"></div>
-        <div class="step-bar" data-step-bar="4"></div>
+        <div class="stepper-track">
+          <div class="stepper-fill" id="stepperFill"></div>
+        </div>
       </div>
       <div class="step-label" id="stepLabel">Paso 1 de 4 · Elige tu servicio</div>
 
