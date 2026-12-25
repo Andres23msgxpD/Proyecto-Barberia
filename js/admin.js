@@ -252,9 +252,9 @@
           '<span class="status-badge status-' + escapeHtml(appt.status) + '">' + (statusLabels[appt.status] || appt.status) + '</span>' +
         '</div>' +
         '<div class="appt-details">' +
-          '<span><strong>' + escapeHtml(appt.serviceName) + '</strong> <span class="appt-price-tag">' + Store.formatCurrency(appt.price) + '</span></span>' +
+          '<span><strong>' + escapeHtml(appt.serviceName) + '</strong> (' + Store.formatDurationApprox(appt.duration) + ') <span class="appt-price-tag">' + Store.formatCurrency(appt.price) + '</span></span>' +
           '<span>Barbero: <strong>' + escapeHtml(appt.barberName) + '</strong></span>' +
-          '<span><strong>' + Store.formatDateShort(appt.date) + '</strong> · ' + escapeHtml(appt.time) + '</span>' +
+          '<span><strong>' + Store.formatDateShort(appt.date) + '</strong> · ' + escapeHtml(Store.formatTime12h(appt.time)) + '</span>' +
         '</div>' +
         '<div class="appt-actions">' + actionBtns.join('') + '</div>' +
       '</article>'
@@ -310,7 +310,7 @@
           '<div class="manage-left">' +
             '<div>' +
               '<div class="manage-title">' + escapeHtml(srv.name) + '</div>' +
-              '<div class="manage-meta">' + srv.duration + ' min · <span class="manage-price">' + Store.formatCurrency(srv.price) + '</span></div>' +
+              '<div class="manage-meta">' + Store.formatDurationApprox(srv.duration) + ' · <span class="manage-price">' + Store.formatCurrency(srv.price) + '</span></div>' +
             '</div>' +
           '</div>' +
           '<div class="manage-actions">' +
@@ -420,7 +420,7 @@
     }
 
     const svcOpts = services.map(function (s) {
-      return '<option value="' + escapeHtml(s.id) + '">' + escapeHtml(s.name) + ' (' + Store.formatCurrency(s.price) + ' · ' + s.duration + 'm)</option>';
+      return '<option value="' + escapeHtml(s.id) + '">' + escapeHtml(s.name) + ' (' + Store.formatCurrency(s.price) + ' · ' + Store.formatDurationApprox(s.duration) + ')</option>';
     }).join('');
 
     const barberOpts = ['<option value="any">Cualquiera disponible</option>'].concat(
@@ -430,7 +430,7 @@
     ).join('');
 
     const slotOpts = slots.map(function (t) {
-      return '<option value="' + t + '"' + (t === '12:00' ? ' selected' : '') + '>' + t + '</option>';
+      return '<option value="' + t + '"' + (t === '12:00' ? ' selected' : '') + '>' + Store.formatTime12h(t) + '</option>';
     }).join('');
 
     openModal(
@@ -529,7 +529,7 @@
           '<input type="number" id="svcPrice" class="input" min="0" step="1" value="' + (isEdit ? existing.price : 15) + '">' +
         '</div>' +
         '<div class="form-group">' +
-          '<label class="field-label" for="svcDuration">Duración (min)</label>' +
+          '<label class="field-label" for="svcDuration">Duración estimada (min)</label>' +
           '<input type="number" id="svcDuration" class="input" min="5" step="5" value="' + (isEdit ? existing.duration : 30) + '">' +
         '</div>' +
       '</div>',

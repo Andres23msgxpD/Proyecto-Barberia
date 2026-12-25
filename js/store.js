@@ -17,8 +17,8 @@
     address: 'Av. Central 428, Local 3 · Centro',
     whatsapp: '584125550199',
     displayPhone: '+58 412 555 0199',
-    hoursLabel: 'Lun – Sáb · 09:00 – 20:00',
-    todayHours: '09:00 – 20:00',
+    hoursLabel: 'Lun – Sáb · 9:00 AM – 8:00 PM',
+    todayHours: '9:00 AM – 8:00 PM',
     openHour: 9,
     closeHour: 20,
     slotMinutes: 30
@@ -153,6 +153,24 @@
   function formatCurrency(amount) {
     const n = Number(amount) || 0;
     return '$' + (Number.isInteger(n) ? n : n.toFixed(2));
+  }
+
+  function formatTime12h(time24) {
+    if (!time24 || typeof time24 !== 'string') return '';
+    const parts = time24.split(':');
+    if (parts.length < 2) return time24;
+    let h = parseInt(parts[0], 10);
+    const m = String(parseInt(parts[1], 10) || 0).padStart(2, '0');
+    if (isNaN(h)) return time24;
+    const period = h >= 12 ? 'PM' : 'AM';
+    h = h % 12;
+    if (h === 0) h = 12;
+    return h + ':' + m + ' ' + period;
+  }
+
+  function formatDurationApprox(minutes) {
+    const mins = Math.max(5, parseInt(minutes, 10) || 30);
+    return '~' + mins + ' min aprox.';
   }
 
   function computeInitials(name) {
@@ -556,9 +574,10 @@
         '• Código: ' + appt.id,
         '• Cliente: ' + appt.clientName,
         '• Servicio: ' + appt.serviceName + ' (' + formatCurrency(appt.price) + ')',
+        '• Duración estimada: ' + formatDurationApprox(appt.duration),
         '• Barbero: ' + appt.barberName,
         '• Fecha: ' + formatDateShort(appt.date),
-        '• Hora: ' + appt.time,
+        '• Hora: ' + formatTime12h(appt.time),
         '',
         'Gracias!'
       ].join('\n');
@@ -570,9 +589,10 @@
       const msg = [
         'Hola *' + appt.clientName + '*! Te recordamos tu turno en *' + cfg.shopName + '*:',
         '• Servicio: ' + appt.serviceName + ' (' + formatCurrency(appt.price) + ')',
+        '• Duración estimada: ' + formatDurationApprox(appt.duration),
         '• Barbero: ' + appt.barberName,
         '• Fecha: ' + formatDateShort(appt.date),
-        '• Hora: ' + appt.time,
+        '• Hora: ' + formatTime12h(appt.time),
         '• Dirección: ' + cfg.address,
         '',
         '¿Nos confirmas tu asistencia? ¡Te esperamos!'
@@ -586,6 +606,8 @@
     formatDateShort: formatDateShort,
     formatDateParts: formatDateParts,
     formatCurrency: formatCurrency,
+    formatTime12h: formatTime12h,
+    formatDurationApprox: formatDurationApprox,
     computeInitials: computeInitials,
     sanitizePhone: sanitizePhone,
     formatWhatsAppVE: formatWhatsAppVE,

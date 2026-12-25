@@ -1086,7 +1086,7 @@ a {
 
 .slots-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
   gap: 8px;
 }
 
@@ -1096,11 +1096,19 @@ a {
   border-radius: var(--radius-xs);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   font-weight: 500;
+  white-space: nowrap;
   color: var(--color-text-main);
   cursor: pointer;
   transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.duration-note {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  text-align: center;
 }
 
 .slot-btn:hover:not(:disabled) {

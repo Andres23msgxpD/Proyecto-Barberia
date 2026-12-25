@@ -61,7 +61,9 @@
   /* ---- Inicialización de info del local ---- */
   function renderShopInfo() {
     const cfg = Store.getConfig();
-    todayHoursLabel.textContent = 'Hoy: ' + cfg.todayHours;
+    const openLabel = Store.formatTime12h(String(cfg.openHour).padStart(2, '0') + ':00');
+    const closeLabel = Store.formatTime12h(String(cfg.closeHour).padStart(2, '0') + ':00');
+    todayHoursLabel.textContent = 'Hoy: ' + openLabel + ' – ' + closeLabel;
     footerAddress.textContent = cfg.address;
     const waHref = Store.buildWhatsAppUrl(cfg.whatsapp, 'Hola ' + cfg.shopName + '! Quiero hacer una consulta.');
     footerWhatsapp.href = waHref;
@@ -92,7 +94,7 @@
                 '<circle cx="12" cy="12" r="10"></circle>' +
                 '<polyline points="12 6 12 12 16 14"></polyline>' +
               '</svg>' +
-              srv.duration + ' min' +
+              Store.formatDurationApprox(srv.duration) +
             '</span>' +
             '<span class="service-action-pill">Elegir</span>' +
           '</div>' +
@@ -202,7 +204,7 @@
             '<button type="button" class="option-card' + selected + '" data-pick-service="' + escapeHtml(srv.id) + '">' +
               '<div>' +
                 '<div class="option-title">' + escapeHtml(srv.name) + '</div>' +
-                '<div class="option-sub">' + srv.duration + ' min</div>' +
+                '<div class="option-sub">' + Store.formatDurationApprox(srv.duration) + '</div>' +
               '</div>' +
               '<span class="option-price">' + Store.formatCurrency(srv.price) + '</span>' +
             '</button>'
@@ -287,11 +289,12 @@
         slots.map(function (time) {
           const isBooked = booked.has(time);
           const isSel = state.time === time;
+          const label12 = Store.formatTime12h(time);
           return (
             '<button type="button" class="slot-btn' + (isSel ? ' is-selected' : '') + '"' +
               ' data-pick-time="' + time + '"' +
-              (isBooked ? ' disabled aria-label="' + time + ' ocupado"' : '') + '>' +
-              time +
+              (isBooked ? ' disabled aria-label="' + label12 + ' ocupado"' : '') + '>' +
+              label12 +
             '</button>'
           );
         }).join('') +
@@ -323,12 +326,13 @@
       '</div>' +
       '<div class="summary-box">' +
         '<div class="summary-row"><span>Servicio</span><strong>' + escapeHtml(svc ? svc.name : '-') + '</strong></div>' +
-        '<div class="summary-row"><span>Duración</span><strong>' + (svc ? svc.duration + ' min' : '-') + '</strong></div>' +
+        '<div class="summary-row"><span>Duración estimada</span><strong>' + (svc ? Store.formatDurationApprox(svc.duration) : '-') + '</strong></div>' +
         '<div class="summary-row"><span>Barbero</span><strong>' + escapeHtml(barberLabel) + '</strong></div>' +
         '<div class="summary-row"><span>Fecha</span><strong>' + Store.formatDateShort(state.date) + '</strong></div>' +
-        '<div class="summary-row"><span>Hora</span><strong>' + escapeHtml(state.time || '-') + '</strong></div>' +
+        '<div class="summary-row"><span>Hora</span><strong>' + escapeHtml(state.time ? Store.formatTime12h(state.time) : '-') + '</strong></div>' +
         '<div class="summary-row total"><span>Total a pagar</span><strong>' + Store.formatCurrency(svc ? svc.price : 0) + '</strong></div>' +
-      '</div>';
+      '</div>' +
+      '<p class="duration-note">Los tiempos son estimados y pueden variar según el servicio.</p>';
 
     drawerFooter.innerHTML =
       '<button type="button" class="btn btn-secondary" data-action="prev">Atrás</button>' +
@@ -354,9 +358,10 @@
           '<div class="receipt-code">' + escapeHtml(appt.id) + '</div>' +
           '<div class="summary-row"><span>Cliente</span><strong>' + escapeHtml(appt.clientName) + '</strong></div>' +
           '<div class="summary-row"><span>Servicio</span><strong>' + escapeHtml(appt.serviceName) + '</strong></div>' +
+          '<div class="summary-row"><span>Duración estimada</span><strong>' + Store.formatDurationApprox(appt.duration) + '</strong></div>' +
           '<div class="summary-row"><span>Barbero</span><strong>' + escapeHtml(appt.barberName) + '</strong></div>' +
           '<div class="summary-row"><span>Fecha</span><strong>' + Store.formatDateShort(appt.date) + '</strong></div>' +
-          '<div class="summary-row"><span>Hora</span><strong>' + escapeHtml(appt.time) + '</strong></div>' +
+          '<div class="summary-row"><span>Hora</span><strong>' + escapeHtml(Store.formatTime12h(appt.time)) + '</strong></div>' +
           '<div class="summary-row total"><span>Total</span><strong>' + Store.formatCurrency(appt.price) + '</strong></div>' +
         '</div>' +
         '<a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block" id="receiptWaBtn">' +
