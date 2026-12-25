@@ -80,8 +80,13 @@
       return (
         '<button type="button" class="service-card" data-service-id="' + escapeHtml(srv.id) + '">' +
           '<div class="service-info">' +
-            '<div class="service-name">' + escapeHtml(srv.name) + '</div>' +
+            '<div class="service-head">' +
+              '<div class="service-name">' + escapeHtml(srv.name) + '</div>' +
+              '<span class="service-price">' + Store.formatCurrency(srv.price) + '</span>' +
+            '</div>' +
             (srv.description ? '<div class="service-desc">' + escapeHtml(srv.description) + '</div>' : '') +
+          '</div>' +
+          '<div class="service-bottom-row">' +
             '<span class="service-meta">' +
               '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
                 '<circle cx="12" cy="12" r="10"></circle>' +
@@ -89,9 +94,6 @@
               '</svg>' +
               srv.duration + ' min' +
             '</span>' +
-          '</div>' +
-          '<div class="service-price-col">' +
-            '<span class="service-price">' + Store.formatCurrency(srv.price) + '</span>' +
             '<span class="service-action-pill">Elegir</span>' +
           '</div>' +
         '</button>'

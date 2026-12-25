@@ -5,23 +5,24 @@
   'use strict';
 
   const Store = window.KraoStore;
-  const AUTH_KEY = 'krao_admin_unlocked_v1';
 
   const state = {
-    pinBuffer: '',
     currentView: 'hoy',
     statusFilter: 'todas'
   };
 
   /* ---- Referencias DOM ---- */
-  const pinScreen = document.getElementById('pinScreen');
-  const pinDots = document.getElementById('pinDots');
-  const pinKeypad = document.getElementById('pinKeypad');
+  const authLoading = document.getElementById('authLoading');
+  const authScreen = document.getElementById('authScreen');
+  const loginForm = document.getElementById('loginForm');
+  const adminPasswordInput = document.getElementById('adminPasswordInput');
+  const authError = document.getElementById('authError');
+  const loginSubmitBtn = document.getElementById('loginSubmitBtn');
   const adminApp = document.getElementById('adminApp');
   const adminDateLabel = document.getElementById('adminDateLabel');
   const desktopDateLabel = document.getElementById('desktopDateLabel');
-  const lockBtn = document.getElementById('lockBtn');
-  const lockBtnDesktop = document.getElementById('lockBtnDesktop');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const logoutBtnDesktop = document.getElementById('logoutBtnDesktop');
 
   const kpiTotalToday = document.getElementById('kpiTotalToday');
   const kpiPending = document.getElementById('kpiPending');
@@ -67,17 +68,21 @@
     }, 2600);
   }
 
-  /* ---- PIN Auth ---- */
-  function updatePinDots() {
-    const dots = pinDots.querySelectorAll('.pin-dot');
-    dots.forEach(function (dot, i) {
-      dot.classList.toggle('is-filled', i < state.pinBuffer.length);
-    });
+  /* ---- Autenticación Serverless (/api/auth) ---- */
+  function showAuthError(message) {
+    if (!authError) return;
+    if (!message) {
+      authError.textContent = '';
+      authError.classList.add('is-hidden');
+      return;
+    }
+    authError.textContent = message;
+    authError.classList.remove('is-hidden');
   }
 
-  function unlockPanel() {
-    try { sessionStorage.setItem(AUTH_KEY, '1'); } catch (e) {}
-    pinScreen.classList.add('is-hidden');
+  function showDashboard() {
+    authLoading.classList.add('is-hidden');
+    authScreen.classList.add('is-hidden');
     adminApp.classList.remove('is-hidden');
     const dateText = Store.formatDateShort(Store.todayISO());
     adminDateLabel.textContent = dateText;
@@ -85,68 +90,95 @@
     renderAll();
   }
 
-  function lockPanel() {
-    try { sessionStorage.removeItem(AUTH_KEY); } catch (e) {}
-    state.pinBuffer = '';
-    updatePinDots();
+  function showLoginScreen() {
+    authLoading.classList.add('is-hidden');
     adminApp.classList.add('is-hidden');
-    pinScreen.classList.remove('is-hidden');
-    showToast('Panel bloqueado');
+    authScreen.classList.remove('is-hidden');
+    showAuthError('');
+    if (adminPasswordInput) adminPasswordInput.value = '';
   }
 
-  function handlePinKey(key) {
-    const correctPin = Store.getConfig().adminPin || '1234';
-    if (key === 'clear') {
-      state.pinBuffer = '';
-      updatePinDots();
+  async function checkSession() {
+    try {
+      const res = await fetch('/api/auth', {
+        method: 'GET',
+        credentials: 'same-origin',
+        cache: 'no-store'
+      });
+      if (res.ok) {
+        const data = await res.json().catch(function () { return {}; });
+        if (data && data.authenticated) {
+          showDashboard();
+          return;
+        }
+      }
+      showLoginScreen();
+    } catch (e) {
+      showLoginScreen();
+    }
+  }
+
+  async function handleLoginSubmit(e) {
+    e.preventDefault();
+    const password = adminPasswordInput ? adminPasswordInput.value : '';
+    if (!password) {
+      showAuthError('Ingresa la contraseña de administrador.');
+      if (adminPasswordInput) adminPasswordInput.focus();
       return;
     }
-    if (key === 'back') {
-      state.pinBuffer = state.pinBuffer.slice(0, -1);
-      updatePinDots();
-      return;
+
+    showAuthError('');
+    if (loginSubmitBtn) {
+      loginSubmitBtn.disabled = true;
+      loginSubmitBtn.textContent = 'Verificando…';
     }
-    if (!/^\d$/.test(key) || state.pinBuffer.length >= 4) return;
 
-    state.pinBuffer += key;
-    updatePinDots();
+    try {
+      const res = await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ password: password })
+      });
+      const data = await res.json().catch(function () { return {}; });
 
-    if (state.pinBuffer.length === 4) {
-      if (state.pinBuffer === correctPin) {
-        setTimeout(function () {
-          unlockPanel();
-          showToast('Bienvenido a KRAO Admin', 'success');
-        }, 120);
+      if (res.ok && data && data.authenticated) {
+        showDashboard();
+        showToast('Bienvenido a KRAO Admin', 'success');
       } else {
-        pinDots.classList.add('is-shake');
-        showToast('PIN incorrecto (demo: 1234)', 'error');
-        setTimeout(function () {
-          pinDots.classList.remove('is-shake');
-          state.pinBuffer = '';
-          updatePinDots();
-        }, 380);
+        showAuthError(data.error || 'No se pudo iniciar sesión.');
+        showToast(data.error || 'Contraseña incorrecta', 'error');
+      }
+    } catch (err) {
+      showAuthError('No se pudo conectar con /api/auth. Verifica que el sitio esté desplegado en Vercel.');
+    } finally {
+      if (loginSubmitBtn) {
+        loginSubmitBtn.disabled = false;
+        loginSubmitBtn.textContent = 'Ingresar';
       }
     }
   }
 
-  pinKeypad.addEventListener('click', function (e) {
-    const btn = e.target.closest('[data-key]');
-    if (!btn) return;
-    handlePinKey(btn.getAttribute('data-key'));
-  });
+  async function handleLogout() {
+    try {
+      await fetch('/api/auth?action=logout', {
+        method: 'POST',
+        credentials: 'same-origin'
+      });
+    } catch (e) {}
+    showLoginScreen();
+    showToast('Sesión cerrada');
+  }
+
+  if (loginForm) loginForm.addEventListener('submit', handleLoginSubmit);
+  if (logoutBtn) logoutBtn.addEventListener('click', handleLogout);
+  if (logoutBtnDesktop) logoutBtnDesktop.addEventListener('click', handleLogout);
 
   document.addEventListener('keydown', function (e) {
-    if (adminApp.classList.contains('is-hidden')) {
-      if (/^\d$/.test(e.key)) handlePinKey(e.key);
-      else if (e.key === 'Backspace') handlePinKey('back');
-      else if (e.key === 'Escape') handlePinKey('clear');
-    } else if (e.key === 'Escape' && adminModal.classList.contains('is-open')) {
+    if (e.key === 'Escape' && !adminApp.classList.contains('is-hidden') && adminModal.classList.contains('is-open')) {
       closeModal();
     }
   });
-
-  lockBtn.addEventListener('click', lockPanel);
-  if (lockBtnDesktop) lockBtnDesktop.addEventListener('click', lockPanel);
 
   /* ---- Navegación entre vistas ---- */
   function switchView(viewName) {
@@ -609,9 +641,5 @@
   });
 
   /* ---- Init ---- */
-  try {
-    if (sessionStorage.getItem(AUTH_KEY) === '1') {
-      unlockPanel();
-    }
-  } catch (e) {}
+  checkSession();
 })();

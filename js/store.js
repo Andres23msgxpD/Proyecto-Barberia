@@ -21,8 +21,7 @@
     todayHours: '09:00 – 20:00',
     openHour: 9,
     closeHour: 20,
-    slotMinutes: 30,
-    adminPin: '1234'
+    slotMinutes: 30
   };
 
   const DEFAULT_SERVICES = [

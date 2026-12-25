@@ -1,6 +1,6 @@
 /* ==========================================================================
-   KRAO Barbería — Panel Admin Editorial Claro & Responsive (css/admin.css)
-   Extiende variables de css/styles.css (#6C2D39 · #8F8683 · #FFFFFF)
+   KRAO Barbería — Panel Admin Editorial Hueso & Responsive (css/admin.css)
+   Extiende variables de css/styles.css (#F5F2EB · #FFFFFF · #6C2D39 · #8F8683)
    ========================================================================== */
 
 .admin-shell {
@@ -12,8 +12,8 @@
   overflow-x: clip;
 }
 
-/* ---- PIN Lock Screen ---- */
-.pin-screen {
+/* ---- Admin Password Login Screen ---- */
+.auth-screen {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -21,138 +21,71 @@
   justify-content: center;
   padding: 28px 20px;
   text-align: center;
-  background-color: var(--color-surface-subtle);
+  background-color: var(--color-bg);
 }
 
-.pin-card {
+.auth-card {
   width: 100%;
-  max-width: 380px;
+  max-width: 390px;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 22px;
-  padding: 32px 24px;
+  padding: 36px 26px;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.pin-logo {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
-  background-color: var(--color-primary);
-  color: #FFFFFF;
-  display: grid;
-  place-items: center;
-  margin-bottom: 16px;
+.brand-logo-login {
+  display: block;
+  height: 76px;
+  width: auto;
+  max-width: 110px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  margin-bottom: 14px;
 }
 
-.pin-title {
+.auth-title {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 5vw, 2.2rem);
+  font-size: clamp(1.9rem, 5vw, 2.25rem);
   letter-spacing: 0.08em;
   line-height: 1;
   color: var(--color-text-main);
   margin-bottom: 6px;
 }
 
-.pin-title span {
+.auth-title span {
   color: var(--color-primary);
 }
 
-.pin-subtitle {
+.auth-subtitle {
   font-size: 0.88rem;
   color: var(--color-text-muted);
   margin-bottom: 24px;
 }
 
-.pin-dots {
+.auth-form {
+  width: 100%;
+  text-align: left;
   display: flex;
+  flex-direction: column;
   gap: 14px;
-  justify-content: center;
-  margin-bottom: 26px;
 }
 
-.pin-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 1.5px solid var(--color-secondary);
-  background-color: transparent;
-  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
-}
-
-.pin-dot.is-filled {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  transform: scale(1.1);
-}
-
-.pin-dots.is-shake {
-  animation: shake 0.35s ease;
-}
-
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20%, 60% { transform: translateX(-8px); }
-  40%, 80% { transform: translateX(8px); }
-}
-
-.pin-keypad {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(68px, 78px));
-  gap: 10px;
-  justify-content: center;
-  margin-bottom: 20px;
-}
-
-.pin-key {
-  min-height: 58px;
-  border-radius: 14px;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: var(--color-text-main);
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition: background-color 0.12s, border-color 0.12s, transform 0.08s;
-}
-
-.pin-key:hover {
-  border-color: var(--color-primary);
-  background-color: var(--color-primary-soft);
-}
-
-.pin-key:active {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  color: #FFFFFF;
-  transform: scale(0.95);
-}
-
-.pin-key-muted {
-  background-color: var(--color-surface-subtle);
-  border-color: transparent;
-  color: var(--color-text-muted);
+.auth-error {
   font-size: 0.82rem;
-  font-weight: 500;
+  color: var(--color-danger-text);
+  background-color: var(--color-danger-bg);
+  border: 1px solid var(--color-danger-border);
+  border-radius: var(--radius-xs);
+  padding: 10px 12px;
+  text-align: center;
 }
 
-.pin-demo-hint {
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
-}
-
-.pin-demo-hint strong {
-  color: var(--color-primary);
-  letter-spacing: 0.08em;
-}
-
-.pin-back-link {
-  margin-top: 16px;
+.auth-back-link {
+  margin-top: 20px;
   font-size: 0.82rem;
   color: var(--color-primary);
   font-weight: 500;
@@ -160,11 +93,23 @@
   text-underline-offset: 3px;
 }
 
+.auth-loading {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
 /* ---- Admin Authenticated Layout ---- */
 .admin-layout {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background-color: var(--color-bg);
 }
 
 .admin-header {
@@ -173,12 +118,18 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 16px;
-  background-color: rgba(255, 255, 255, 0.96);
+  background-color: rgba(245, 242, 235, 0.96);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border);
   position: sticky;
   top: 0;
   z-index: 30;
+}
+
+.admin-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .admin-header-right {
@@ -458,7 +409,6 @@
   word-break: break-word;
 }
 
-/* Pastel status badges harmonious with white/burgundy */
 .status-badge {
   font-size: 0.68rem;
   font-weight: 700;

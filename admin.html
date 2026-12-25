@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#F5F2EB">
   <title>Admin — KRAO Barbería</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,48 +14,33 @@
 </head>
 <body>
   <div class="admin-shell">
-    <!-- 1. Pantalla de acceso PIN -->
-    <section class="pin-screen" id="pinScreen" aria-label="Acceso administrador">
-      <div class="pin-card">
-        <div class="pin-logo" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-        </div>
-        <h1 class="pin-title">KRAO <span>ADMIN</span></h1>
-        <p class="pin-subtitle">Ingresa tu PIN de 4 dígitos</p>
+    <!-- Estado inicial mientras verifica sesión -->
+    <div class="auth-loading" id="authLoading">Verificando sesión…</div>
 
-        <div class="pin-dots" id="pinDots" aria-live="polite">
-          <span class="pin-dot"></span>
-          <span class="pin-dot"></span>
-          <span class="pin-dot"></span>
-          <span class="pin-dot"></span>
-        </div>
+    <!-- 1. Pantalla de acceso por contraseña (validada en /api/auth) -->
+    <section class="auth-screen is-hidden" id="authScreen" aria-label="Acceso administrador">
+      <div class="auth-card">
+        <img src="assets/logo.png" alt="KRAO Barbería" class="brand-logo-login" width="76" height="76">
+        <h1 class="auth-title">KRAO <span>ADMIN</span></h1>
+        <p class="auth-subtitle">Acceso restringido al panel de gestión</p>
 
-        <div class="pin-keypad" id="pinKeypad">
-          <button type="button" class="pin-key" data-key="1">1</button>
-          <button type="button" class="pin-key" data-key="2">2</button>
-          <button type="button" class="pin-key" data-key="3">3</button>
-          <button type="button" class="pin-key" data-key="4">4</button>
-          <button type="button" class="pin-key" data-key="5">5</button>
-          <button type="button" class="pin-key" data-key="6">6</button>
-          <button type="button" class="pin-key" data-key="7">7</button>
-          <button type="button" class="pin-key" data-key="8">8</button>
-          <button type="button" class="pin-key" data-key="9">9</button>
-          <button type="button" class="pin-key pin-key-muted" data-key="clear">Limpiar</button>
-          <button type="button" class="pin-key" data-key="0">0</button>
-          <button type="button" class="pin-key pin-key-muted" data-key="back" aria-label="Borrar dígito">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
-              <line x1="18" y1="9" x2="12" y2="15"></line>
-              <line x1="12" y1="9" x2="18" y2="15"></line>
-            </svg>
-          </button>
-        </div>
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="form-group" style="margin-bottom:0">
+            <label class="field-label" for="adminPasswordInput">Contraseña de administrador</label>
+            <input
+              type="password"
+              id="adminPasswordInput"
+              class="input"
+              placeholder="Ingresa tu contraseña"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+          <div class="auth-error is-hidden" id="authError" role="alert"></div>
+          <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">Ingresar</button>
+        </form>
 
-        <p class="pin-demo-hint">PIN demo: <strong>1234</strong></p>
-        <a href="index.html" class="pin-back-link">Volver a la página pública</a>
+        <a href="index.html" class="auth-back-link">Volver a la página pública</a>
       </div>
     </section>
 
@@ -63,15 +49,7 @@
       <!-- Navegación: barra inferior en móvil/tablet, sidebar izquierda en escritorio -->
       <nav class="bottom-nav" aria-label="Navegación principal">
         <div class="sidebar-brand">
-          <span class="brand-emblem" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="6" cy="6" r="3"></circle>
-              <circle cx="6" cy="18" r="3"></circle>
-              <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
-              <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
-              <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
-            </svg>
-          </span>
+          <img src="assets/logo.png" alt="KRAO Barbería" class="brand-logo" width="40" height="40">
           <span class="brand-text">KRAO <span>ADMIN</span></span>
         </div>
 
@@ -114,20 +92,23 @@
 
         <div class="sidebar-footer">
           <a href="index.html" class="btn btn-secondary btn-sm btn-block">Ver sitio público</a>
-          <button type="button" class="btn btn-secondary btn-sm btn-block" id="lockBtnDesktop">Bloquear panel</button>
+          <button type="button" class="btn btn-secondary btn-sm btn-block" id="logoutBtnDesktop">Cerrar sesión</button>
         </div>
       </nav>
 
       <div class="admin-content-col">
         <!-- Header móvil/tablet -->
         <header class="admin-header">
-          <div>
-            <span class="brand-text">KRAO <span>ADMIN</span></span>
-            <span class="admin-date-sub" id="adminDateLabel">Hoy</span>
+          <div class="admin-header-brand">
+            <img src="assets/logo.png" alt="KRAO Barbería" class="brand-logo" width="38" height="38">
+            <div>
+              <span class="brand-text">KRAO <span>ADMIN</span></span>
+              <span class="admin-date-sub" id="adminDateLabel">Hoy</span>
+            </div>
           </div>
           <div class="admin-header-right">
             <a href="index.html" class="topbar-link">Ver sitio</a>
-            <button type="button" class="icon-btn" id="lockBtn" title="Bloquear panel" aria-label="Bloquear panel">
+            <button type="button" class="icon-btn" id="logoutBtn" title="Cerrar sesión" aria-label="Cerrar sesión">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
                 <polyline points="16 17 21 12 16 7"></polyline>

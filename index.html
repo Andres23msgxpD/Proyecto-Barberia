@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#F5F2EB">
   <title>KRAO Barbería — Reserva tu turno</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,15 +17,7 @@
     <header class="topbar">
       <div class="container topbar-inner">
         <a href="index.html" class="brand-mark" aria-label="KRAO Barbería">
-          <span class="brand-emblem" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="6" cy="6" r="3"></circle>
-              <circle cx="6" cy="18" r="3"></circle>
-              <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
-              <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
-              <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
-            </svg>
-          </span>
+          <img src="assets/logo.png" alt="KRAO Barbería" class="brand-logo" width="44" height="44">
           <span class="brand-text">KRAO <span>BARBERÍA</span></span>
         </a>
 
@@ -35,7 +28,6 @@
         </nav>
 
         <div class="topbar-actions">
-          <a href="admin.html" class="topbar-link">Admin</a>
           <button type="button" class="btn btn-primary btn-sm topbar-cta" id="headerBookingBtn">Reservar turno</button>
         </div>
       </div>
@@ -99,13 +91,16 @@
     <footer class="footer" id="contacto">
       <div class="container">
         <div class="footer-grid">
-          <div>
-            <div class="footer-brand">KRAO <span>BARBERÍA</span></div>
+          <div class="footer-brand-wrap">
+            <div class="footer-brand-line">
+              <img src="assets/logo.png" alt="KRAO Barbería" class="brand-logo brand-logo-footer" width="48" height="48">
+              <div class="footer-brand">KRAO <span>BARBERÍA</span></div>
+            </div>
             <p class="footer-address" id="footerAddress">Av. Central 428, Local 3 · Centro</p>
           </div>
           <div class="footer-links">
             <a href="#" class="footer-link" id="footerWhatsapp" target="_blank" rel="noopener noreferrer">WhatsApp directo</a>
-            <a href="admin.html" class="footer-link">Panel Admin</a>
+            <a href="admin.html" class="footer-link-subtle">Acceso admin</a>
           </div>
         </div>
         <p class="footer-copy">&copy; 2026 KRAO Barbería. Todos los derechos reservados.</p>
