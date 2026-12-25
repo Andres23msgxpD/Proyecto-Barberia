@@ -4,12 +4,48 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#1B1718">
-  <title>KRAO Barbería — Editorial & Reserva Online</title>
+  <title>KRAO Barbería — Caracas | Reserva Online</title>
+  <meta name="description" content="Barbería en Chacao, Caracas. Cortes de precisión, degradados y ritual de barba clásica. Agenda tu turno online sin esperas.">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarberShop",
+    "name": "KRAO Barbería",
+    "description": "Barbería en Chacao, Caracas. Cortes de precisión, degradados y ritual de barba clásica con reserva online sin esperas.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Francisco de Miranda, Chacao",
+      "addressLocality": "Caracas",
+      "addressRegion": "Miranda",
+      "addressCountry": "VE"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "09:00",
+        "closes": "20:00"
+      }
+    ],
+    "priceRange": "$$",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Servicios de Barbería",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Corte Clásico" }, "price": "15", "priceCurrency": "USD" },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fade & Perfilado" }, "price": "20", "priceCurrency": "USD" },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Arreglo de Barba" }, "price": "12", "priceCurrency": "USD" },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Corte + Barba VIP" }, "price": "28", "priceCurrency": "USD" },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diseño & Navaja" }, "price": "18", "priceCurrency": "USD" }
+      ]
+    }
+  }
+  </script>
 </head>
 <body>
   <div class="app-shell">
@@ -77,7 +113,7 @@
               </svg>
               <div>
                 <span class="hero-bar-label">Horario de hoy</span>
-                <strong class="hero-bar-value" id="todayHoursLabel">9:00 AM – 8:00 PM</strong>
+                <strong class="hero-bar-value" id="todayHoursLabel" data-shop-hours>9:00 AM – 8:00 PM</strong>
               </div>
             </div>
 
@@ -88,7 +124,7 @@
               </svg>
               <div>
                 <span class="hero-bar-label">Ubicación</span>
-                <strong class="hero-bar-value">Chacao · Caracas</strong>
+                <strong class="hero-bar-value" data-shop-short-location>Chacao · Caracas</strong>
               </div>
             </div>
 
@@ -118,7 +154,7 @@
               Combinamos técnicas clásicas de tijera y navaja con degradados modernos. Cada turno cuenta con tiempo dedicado, toalla caliente y asesoría según tu fisonomía.
             </p>
             <div class="exp-rule"></div>
-            <span class="exp-meta-note">Lun – Sáb · Atención con cita previa y walk-in</span>
+            <span class="exp-meta-note" id="expHoursNote" data-shop-hours-full>Lun – Sáb · 9:00 AM – 8:00 PM · Atención con cita previa y walk-in</span>
           </div>
 
           <div class="exp-photo-col" aria-hidden="true">
@@ -164,7 +200,39 @@
             <p class="section-sub-ed">Selecciona un servicio para ver horarios disponibles y reservar al instante.</p>
           </div>
 
-          <div class="services-list reveal" id="servicesList"></div>
+          <div class="services-list reveal" id="servicesList">
+            <div class="service-card">
+              <div class="service-info">
+                <div class="service-head"><div class="service-name">Corte Clásico</div><span class="service-price">$15</span></div>
+                <div class="service-desc">Tijera o máquina con acabado limpio y lavado (~30 min aprox.).</div>
+              </div>
+            </div>
+            <div class="service-card">
+              <div class="service-info">
+                <div class="service-head"><div class="service-name">Fade &amp; Perfilado</div><span class="service-price">$20</span></div>
+                <div class="service-desc">Degradado preciso (low, mid o high) con contorno a navaja (~40 min aprox.).</div>
+              </div>
+            </div>
+            <div class="service-card">
+              <div class="service-info">
+                <div class="service-head"><div class="service-name">Arreglo de Barba</div><span class="service-price">$12</span></div>
+                <div class="service-desc">Toalla caliente, perfilado, bálsamo y aceite hidratante (~25 min aprox.).</div>
+              </div>
+            </div>
+            <div class="service-card is-featured">
+              <div class="service-info">
+                <span class="service-badge">Más pedido</span>
+                <div class="service-head"><div class="service-name">Corte + Barba VIP</div><span class="service-price">$28</span></div>
+                <div class="service-desc">Experiencia completa con toalla caliente y estilizado (~60 min aprox.).</div>
+              </div>
+            </div>
+            <div class="service-card">
+              <div class="service-info">
+                <div class="service-head"><div class="service-name">Diseño &amp; Navaja</div><span class="service-price">$18</span></div>
+                <div class="service-desc">Corte personalizado con líneas y detalles geométricos (~30 min aprox.).</div>
+              </div>
+            </div>
+          </div>
           <p class="duration-note">Los tiempos son estimados y pueden variar según el servicio.</p>
         </div>
       </section>
@@ -213,7 +281,29 @@
             <p class="section-sub-ed section-sub-light">Maestros barberos enfocados en el detalle y la técnica.</p>
           </div>
 
-          <div class="barbers-grid reveal" id="barbersGrid"></div>
+          <div class="barbers-grid reveal" id="barbersGrid">
+            <article class="barber-card-ed">
+              <div class="barber-body">
+                <h3 class="barber-name">Mateo Rojas</h3>
+                <span class="barber-specialty-chip">Fade &amp; Diseños</span>
+                <p class="barber-exp">6 años de experiencia en degradados urbanos.</p>
+              </div>
+            </article>
+            <article class="barber-card-ed">
+              <div class="barber-body">
+                <h3 class="barber-name">Lucas Herrera</h3>
+                <span class="barber-specialty-chip">Cortes Clásicos &amp; Tijera</span>
+                <p class="barber-exp">8 años dominando tijera clásica y acabado limpio.</p>
+              </div>
+            </article>
+            <article class="barber-card-ed">
+              <div class="barber-body">
+                <h3 class="barber-name">Diego Salazar</h3>
+                <span class="barber-specialty-chip">Barba Ritual &amp; Navaja</span>
+                <p class="barber-exp">5 años en ritual de barba y navaja tradicional.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
     </main>
@@ -231,8 +321,8 @@
               <div class="footer-brand">KRAO <span>BARBERÍA</span></div>
             </div>
             <div class="footer-meta">
-              <p id="footerAddress">Av. Francisco de Miranda, Chacao · Caracas</p>
-              <p id="footerHours">Lun – Sáb · 9:00 AM – 8:00 PM</p>
+              <p id="footerAddress" data-shop-address>Av. Francisco de Miranda, Chacao · Caracas</p>
+              <p id="footerHours" data-shop-hours-label>Lun – Sáb · 9:00 AM – 8:00 PM</p>
             </div>
           </div>
 

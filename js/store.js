@@ -14,11 +14,11 @@
 
   const DEFAULT_CONFIG = {
     shopName: 'KRAO Barbería',
-    address: 'Av. Central 428, Local 3 · Centro',
+    address: 'Av. Francisco de Miranda, Chacao · Caracas',
+    shortLocation: 'Chacao · Caracas',
     whatsapp: '584125550199',
     displayPhone: '+58 412 555 0199',
-    hoursLabel: 'Lun – Sáb · 9:00 AM – 8:00 PM',
-    todayHours: '9:00 AM – 8:00 PM',
+    daysLabel: 'Lun – Sáb',
     openHour: 9,
     closeHour: 20,
     slotMinutes: 30
@@ -350,9 +350,14 @@
 
   /* ---- API pública ---- */
   const Store = {
-    // Config
+    // Config (fuente única en DEFAULT_CONFIG, con horas en 12H calculadas automáticamente)
     getConfig: function () {
-      return Object.assign({}, DEFAULT_CONFIG, readJSON(KEYS.CONFIG, {}));
+      const cfg = Object.assign({}, DEFAULT_CONFIG);
+      const openLabel = formatTime12h(pad2(cfg.openHour) + ':00');
+      const closeLabel = formatTime12h(pad2(cfg.closeHour) + ':00');
+      cfg.todayHours = openLabel + ' – ' + closeLabel;
+      cfg.hoursLabel = cfg.daysLabel + ' · ' + cfg.todayHours;
+      return cfg;
     },
 
     // Servicios

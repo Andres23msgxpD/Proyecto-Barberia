@@ -60,14 +60,30 @@
     }, 2800);
   }
 
-  /* ---- Inicialización de info del local ---- */
+  /* ---- Inicialización de info del local (fuente única en store.js) ---- */
   function renderShopInfo() {
     const cfg = Store.getConfig();
-    const openLabel = Store.formatTime12h(String(cfg.openHour).padStart(2, '0') + ':00');
-    const closeLabel = Store.formatTime12h(String(cfg.closeHour).padStart(2, '0') + ':00');
-    todayHoursLabel.textContent = openLabel + ' – ' + closeLabel;
-    if (footerHours) footerHours.textContent = 'Lun – Sáb · ' + openLabel + ' – ' + closeLabel;
-    footerAddress.textContent = 'Av. Francisco de Miranda, Chacao · Caracas';
+
+    document.querySelectorAll('[data-shop-hours]').forEach(function (el) {
+      el.textContent = cfg.todayHours;
+    });
+    document.querySelectorAll('[data-shop-hours-label]').forEach(function (el) {
+      el.textContent = cfg.hoursLabel;
+    });
+    document.querySelectorAll('[data-shop-hours-full]').forEach(function (el) {
+      el.textContent = cfg.hoursLabel + ' · Atención con cita previa y walk-in';
+    });
+    document.querySelectorAll('[data-shop-address]').forEach(function (el) {
+      el.textContent = cfg.address;
+    });
+    document.querySelectorAll('[data-shop-short-location]').forEach(function (el) {
+      el.textContent = cfg.shortLocation;
+    });
+
+    if (todayHoursLabel) todayHoursLabel.textContent = cfg.todayHours;
+    if (footerHours) footerHours.textContent = cfg.hoursLabel;
+    if (footerAddress) footerAddress.textContent = cfg.address;
+
     const waHref = Store.buildWhatsAppUrl(cfg.whatsapp, 'Hola ' + cfg.shopName + '! Quiero hacer una consulta.');
     footerWhatsapp.href = waHref;
     fabWhatsapp.href = waHref;
